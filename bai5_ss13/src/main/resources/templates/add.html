@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/don-thuoc/them}" th:object="${donThuoc}" method="post">
+  <div class="mb-3">
+    <label>Mã bệnh nhân:</label>
+    <input type="text" th:field="*{maBenhNhan}" class="form-control">
+    <p th:if="${#fields.hasErrors('maBenhNhan')}" th:errors="*{maBenhNhan}" class="text-danger"></p>
+  </div>
+
+  <div class="mb-3">
+    <label>Ngày kê đơn:</label>
+    <input type="date" th:field="*{ngayKeDon}" class="form-control">
+  </div>
+
+  <button type="submit" class="btn btn-success">Lưu đơn thuốc</button>
+  <a th:href="@{/don-thuoc/danh-sach}" class="btn btn-secondary">Quay lại</a>
+</form>
+</body>
+</html>
